@@ -1,0 +1,34 @@
+services:
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    healthcheck:
+      test: rabbitmq-diagnostics check_port_connectivity
+      interval: 5s
+      timeout: 10s
+      retries: 5
+
+  target:
+    image: hashicorp/http-echo
+    command: ["-text=OK"]
+    ports:
+      - "8080:5678"
+
+  r2h:
+    build: .
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    environment:
+      RABBITMQ_URL: amqp://rabbitmq
+      RABBITMQ_EXCHANGE: consume
+      RABBITMQ_PUBLISH_EXCHANGE: publish
+      RABBITMQ_QUEUE: http-requests
+      TARGET_BASE_URL: http://target:5678
+      RETRY_ATTEMPTS: 3
+      RETRY_DELAY_MS: 5000
+    ports:
+      - "3001:3001"
+      - "9091:9091"
