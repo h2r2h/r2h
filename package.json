@@ -30,12 +30,12 @@
     "@testcontainers/rabbitmq": "^11.10.0",
     "@types/amqplib": "^0.10.5",
     "@types/node": "^22.10.2",
-    "@vitest/coverage-v8": "^2.1.8",
+    "@vitest/coverage-v8": "^5.1.2",
     "pino-pretty": "^13.0.0",
     "testcontainers": "^11.10.0",
     "tsx": "^4.19.2",
     "typescript": "^5.7.2",
-    "vitest": "^2.1.8"
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": ">=22"
